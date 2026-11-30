@@ -1,0 +1,57 @@
+:root{
+  --bg:#eef2f6; --surface:#ffffff; --ink:#1b2437; --muted:#5b6678; --line:#d5dce6;
+  --accent:#0f6e8c; --accent-ink:#ffffff; --block:#cfe8f0; --block-ink:#0b4a60;
+  --bad:#b42318; --bad-bg:#fde8e6; --ok:#146c43; --ok-bg:#e1f4ea;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0f1520; --surface:#171f2d; --ink:#e6ebf3; --muted:#9aa6ba; --line:#2b3649;
+    --accent:#4fb3d4; --accent-ink:#06222d; --block:#1d4455; --block-ink:#bfe6f3;
+    --bad:#ff8d82; --bad-bg:#3a1b19; --ok:#7fd9a8; --ok-bg:#16301f;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 24px;background:var(--surface);border-bottom:1px solid var(--line)}
+header h1{font-size:1.1rem;margin:0;font-weight:650}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 48px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px}
+h2{font-size:1.05rem;margin:0 0 14px}
+label{display:block;font-size:.9rem;font-weight:600;margin:12px 0 4px}
+input,select{width:100%;padding:9px 10px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:6px;padding:10px 16px;background:var(--accent);color:var(--accent-ink)}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.msg{margin-top:12px;padding:9px 12px;border-radius:6px;font-size:.92rem}
+.msg.bad{background:var(--bad-bg);color:var(--bad)}
+.msg.ok{background:var(--ok-bg);color:var(--ok)}
+#login{max-width:380px;margin:8vh auto 0}
+#login p{color:var(--muted);font-size:.9rem;margin:0 0 4px}
+#app{display:none}
+.layout{display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:start}
+@media (max-width:860px){.layout{grid-template-columns:1fr}}
+.stack{display:grid;gap:20px}
+
+/* Jadwal: ruang pada baris, jam pada kolom */
+.sched-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.sched-head label{margin:0 0 4px}
+.sched-scroll{overflow-x:auto}
+.sched{min-width:640px}
+.sched-line{display:grid;grid-template-columns:90px 1fr;border-top:1px solid var(--line)}
+.sched-line:first-child{border-top:0}
+.room-name{padding:14px 8px 14px 0;font-weight:600;font-size:.92rem}
+.track{position:relative;min-height:48px;
+  background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/11 - 1px),var(--line) calc(100%/11 - 1px),var(--line) calc(100%/11))}
+.hours .track{min-height:24px;background:none}
+.hours span{position:absolute;top:0;font-size:.75rem;color:var(--muted);transform:translateX(-50%)}
+.slot{position:absolute;top:6px;bottom:6px;background:var(--block);color:var(--block-ink);border-left:4px solid var(--accent);border-radius:4px;padding:2px 8px;font-size:.78rem;line-height:1.25;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.slot b{display:block}
+
+.notif{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:260px;overflow:auto}
+.notif li{font-size:.88rem;padding:8px 10px;border-radius:6px;background:var(--bg);border-left:3px solid var(--ok)}
+.notif li.bad{border-left-color:var(--bad)}
+.notif time{display:block;color:var(--muted);font-size:.75rem}
+.empty{color:var(--muted);font-size:.9rem}
